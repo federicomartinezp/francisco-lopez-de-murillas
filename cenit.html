@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Cenit Odontología · Francisco López de Murillas</title>
+  <meta name="description" content="Atención a pacientes en Cenit Odontología, Av. Argentina 480, piso 12, Neuquén Capital. Tel. 299 453-0789.">
+  <meta name="theme-color" content="#F2EFE9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cenit">
+  <a class="skip" href="#main" data-skip>Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="Inicio · Francisco López de Murillas">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 14c0-6 5-8 8-6 2 1 4 1 6 0 3-2 8 0 8 6 0 6-2 10-3 13-1 4-1 8-3 9-2 1-2-4-3-8 0-2-1-3-2-3s-2 1-2 3c-1 4-1 9-3 8-2-1-2-5-3-9-1-3-3-7-3-13Z"/></svg>
+        <span class="brand__name">López de Murillas</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="index.html#sobre-mi" data-nav="sobre-mi">Sobre mí</a>
+        <a href="cursos.html" data-nav="cursos">Cursos</a>
+        <a href="agenda.html" data-nav="agenda">Agenda</a>
+        <a href="cenit.html" data-nav="cenit">Clínica Cenit</a>
+        <a href="#contacto" data-nav="contacto">Contacto</a>
+      </nav>
+      <a class="btn btn--dark btn--sm nav__cta" data-wa="Hola Francisco, quería consultar por los cursos." target="_blank" rel="noopener">Consultas</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="cenit.html">Clínica Cenit</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn--dark" data-wa="Hola Francisco, quería consultar por los cursos." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer dark" id="contacto"></footer>
+
+  <a class="float-wa" data-wa="Hola Francisco, quería consultar por los cursos." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.2.3.4 0 .5-.2 1.2-.7 1.5-.5.4-1.3.6-2.6.1-2.4-.9-4.2-3-4.8-4.3-.5-1.3-.2-2.2.2-2.6Z" fill="currentColor" stroke="none"/></svg>
+    <span>Consultas</span>
+  </a>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
