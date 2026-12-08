@@ -754,6 +754,61 @@
     els.forEach(el => io.observe(el));
   }
 
+
+  /* ---------------- parallax ----------------
+     Capas que se desplazan a distinta velocidad que el scroll.
+     Usa las propiedades `translate` y `rotate` (no `transform`), así no
+     interfiere con las animaciones de aparición. Movimiento amortiguado. */
+  function parallax() {
+    if (reduceMotion) return;
+    const CONF = [
+      [".hero__media", { s: .32 }],
+      [".hero__content", { s: -.1 }],
+      [".cavity > svg", { k: .08, m: 50 }],
+      [".portrait-soft img", { k: -.09, m: 50 }],
+      [".collection .well svg", { k: .06, m: 22 }],
+      [".services .well svg", { k: .06, m: 22 }],
+      [".course-row .well svg", { k: .05, m: 10 }],
+      [".course-hero__obj .well svg", { k: .07, m: 30 }],
+      [".course-hero__obj .closure-ring", { r: .035 }],
+      [".ring-cta .closure-ring", { r: .03 }],
+      [".orbit svg", { r: -.025 }]
+    ];
+    const items = [];
+    CONF.forEach(([sel, o]) => $$(sel).forEach(el => {
+      el.style.willChange = o.r != null ? "rotate" : "translate";
+      items.push({ el, ...o, cur: 0, tgt: 0 });
+    }));
+    if (!items.length) return;
+    let running = false;
+    const measure = () => {
+      const vh = innerHeight;
+      for (const it of items) {
+        if (it.s != null) { it.tgt = Math.min(scrollY, vh * 1.3) * it.s; continue; }
+        const r = (it.el.parentElement || it.el).getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) continue;
+        const off = (r.top + r.height / 2) - vh / 2;
+        const v = it.r != null ? off * it.r : -off * it.k;
+        it.tgt = it.m ? Math.max(-it.m, Math.min(it.m, v)) : v;
+      }
+    };
+    const frame = () => {
+      let moving = false;
+      for (const it of items) {
+        const d = it.tgt - it.cur;
+        if (Math.abs(d) > .05) { it.cur += d * .09; moving = true; } else it.cur = it.tgt;
+        if (it.r != null) it.el.style.rotate = `${it.cur.toFixed(2)}deg`;
+        else it.el.style.translate = `0 ${it.cur.toFixed(1)}px`;
+      }
+      running = moving;
+      if (moving) requestAnimationFrame(frame);
+    };
+    const kick = () => { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", kick);
+    measure(); items.forEach(it => it.cur = it.tgt); frame();
+  }
+
   /* ---------------- páginas ---------------- */
   const PAGES = {
     home: () => ({ html: pageHome(), nav: "" }),
@@ -817,4 +872,5 @@
   renderFooter();
   render();
   observe();
+  parallax();
 })();
