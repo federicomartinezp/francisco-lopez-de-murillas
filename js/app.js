@@ -155,8 +155,8 @@
     <div class="formats" data-reveal>${Object.keys(S.formatos).map(fmtTag).join("")}</div>`;
   }
 
-  function ringCta() {
-    return `<section class="section">
+  function ringCta(light) {
+    return `<section class="section${light ? " light" : ""}">
       <div class="ring-cta" data-reveal>
         ${ring(-58)}
         <div class="ring-cta__inner">
@@ -218,7 +218,7 @@
       <div class="hero__scroll" data-seq="6" aria-hidden="true"><span></span></div>
     </section>
 
-    <section class="section spot" aria-label="Filosofía">
+    <section class="section spot light" aria-label="Filosofía">
       <div class="wrap manifesto">
         <span class="label" data-reveal>Filosofía</span>
         <p class="manifesto__text" data-reveal>Ciencia, tecnología<br>y criterio clínico,<br><em>en equilibrio.</em></p>
@@ -243,7 +243,7 @@
       </div>
     </section>
 
-    <section class="section spot" id="cursos" style="padding-top:0">
+    <section class="section spot light" id="cursos" style="padding-top:0">
       <div class="wrap">
         <div class="head center" data-reveal>
           <span class="label">La colección</span>
@@ -253,7 +253,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="section light" style="padding-top:0">
       <div class="wrap">
         <div class="head" data-reveal>
           <span class="label">Modalidades</span>
@@ -273,7 +273,7 @@
       </div>
     </section>
 
-    ${ringCta()}
+    ${ringCta(true)}
 
     <section class="section" style="padding-top:0">
       <div class="wrap cenit">
@@ -311,7 +311,7 @@
   function pageCursos() {
     return `
     ${pageHead([{ t: "Cursos" }], "Oferta académica", "Cinco cursos.<br>Un mismo criterio.", "Protocolos simples y predecibles. Cada curso se toma en formato grupal o personalizado, en el consultorio, de 1 a 4 profesionales.")}
-    <section class="section--tight" style="padding-top:0">
+    <section class="section--tight light">
       <div class="wrap">
         <div class="course-list">
           ${S.cursos.map((c, i) => `<a class="course-row" href="${cursoHref(c.slug)}" data-reveal>
@@ -324,7 +324,7 @@
         </div>
       </div>
     </section>
-    <section class="section">
+    <section class="section light" style="padding-top:0">
       <div class="wrap">
         <div class="head" data-reveal><span class="label">Modalidades</span><h2 class="h2">Grupal o personalizado.</h2></div>
         ${modesHTML()}
@@ -359,7 +359,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top:clamp(40px,6vw,80px)">
+    <section class="section light">
       <div class="wrap course-body">
         <div class="course-body__main">
           ${c.destacado ? `<blockquote class="pull" data-reveal>${esc(c.destacado)}</blockquote>` : ""}
@@ -406,7 +406,7 @@
   function pageAgenda() {
     return `
     ${pageHead([{ t: "Agenda" }], "Agenda", "Próximas ediciones.", "Fechas y sedes confirmadas. Tocá una edición para ver el flyer y consultar.")}
-    <section class="section--tight" style="padding-top:0">
+    <section class="section--tight light">
       <div class="wrap agenda">
         <div data-reveal>
           <div class="filters" role="group" aria-label="Filtrar por formato" id="filters"></div>
@@ -518,7 +518,7 @@
       </div>
     </section>
 
-    <section class="section--tight" style="padding-top:0">
+    <section class="section--tight light">
       <div class="wrap">
         <dl class="cenit-info" data-reveal>
           <div><dt>Dirección</dt><dd>${esc(C.direccion)}<br>${esc(C.ciudad)}</dd></div>
@@ -528,7 +528,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section light" style="padding-top:0">
       <div class="wrap">
         <div class="head center" data-reveal><span class="label">Áreas de atención</span><h2 class="h2">Odontología restauradora con flujo digital.</h2></div>
         <div class="services">
@@ -565,7 +565,7 @@
   function pageAdmin() {
     return `
     ${pageHead([{ t: "Agenda", href: "agenda.html" }, { t: "Cargar edición" }], "Administración", "Cargar edición.", "Título, flyer y fechas. Se guarda en este navegador y aparece al instante en la agenda. Para publicarla para todos, exportá y pegá el contenido en <code>js/data.js</code>.")}
-    <section class="section--tight" style="padding-top:0">
+    <section class="section--tight light">
       <div class="wrap admin">
         <form class="form" id="ed-form" novalidate>
           <div class="field"><label for="f-curso">Curso</label>

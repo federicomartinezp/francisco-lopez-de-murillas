@@ -11,16 +11,16 @@
   --onyx: #22211E;
   --smoke: #2A2824;
   --graphite: #2A2926;
-  --ash: #ABA59B;
-  --mist: #D2CCC2;
+  --ash: #B9B3A9;
+  --mist: #DDD8CF;
   --pearl: #ECE7DD;
   --champagne: #CDBF9F;
 
   --fg: var(--pearl);
   --bg: var(--void);
   --muted: var(--ash);
-  --line: rgba(236, 231, 221, .12);
-  --line-strong: rgba(236, 231, 221, .26);
+  --line: rgba(236, 231, 221, .15);
+  --line-strong: rgba(236, 231, 221, .32);
 
   --pad: clamp(22px, 5vw, 88px);
   --max: 1320px;
@@ -143,6 +143,7 @@ em { font-style: normal; color: var(--champagne); }
 
 /* ---------- estructura ---------- */
 main { outline: none; }
+main, .footer { overflow-x: clip; }
 .section { padding: clamp(110px, 16vw, 240px) 0; position: relative; }
 .section--tight { padding: clamp(70px, 9vw, 130px) 0; position: relative; }
 .head { display: grid; gap: 18px; justify-items: start; margin-bottom: clamp(56px, 8vw, 120px); }
@@ -559,3 +560,36 @@ code { font-size: .92em; color: var(--champagne); }
   .pager a { padding: 40px 0; }
   .pager .h2 { font-size: 1.15rem; }
 }
+
+/* =========================================================
+   Variante clara: negro + gris claro, alternando secciones.
+   .light redefine la paleta localmente; todo lo que usa
+   variables se invierte solo.
+   ========================================================= */
+.light {
+  --void: #E6E3DD; --onyx: #DCD8D1; --smoke: #CFCAC2; --graphite: #D8D4CD;
+  --pearl: #141311; --mist: #2F2C28; --ash: #5C574F; --champagne: #85703F;
+  --fg: var(--pearl); --bg: var(--void); --muted: var(--ash);
+  --line: rgba(20, 19, 17, .14); --line-strong: rgba(20, 19, 17, .34);
+  background: var(--void); color: var(--pearl); isolation: isolate;
+}
+/* luz de vitrina en blanco sobre el gris */
+.light.spot::before { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.55), transparent 100%); }
+.light .h1, .light .h2, .light .manifesto__text { font-weight: 400; }
+.light .lead { font-weight: 450; }
+/* la cavidad tallada en piedra clara */
+.light .well {
+  background: radial-gradient(80% 60% at 50% 24%, #C3BEB4 0%, #D3CEC5 55%, #DEDAD3 100%);
+  box-shadow: inset 0 24px 40px rgba(20,19,17,.30), inset 0 -12px 26px rgba(255,255,255,.55), inset 0 0 0 1px rgba(20,19,17,.07), 0 1px 0 rgba(255,255,255,.8);
+}
+.light .well::after { background: radial-gradient(50% 40% at 50% 70%, rgba(255,255,255,.6), transparent 70%); }
+.light .well svg { opacity: .9; }
+.light .piece--soon .well { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.light .cavity .wall { stroke: var(--line-strong); }
+.light .aside-card { background: rgba(255,255,255,.35); }
+/* los flyers siguen siendo piezas oscuras */
+.light .flyer-auto { --pearl: #ECE7DD; --mist: #DDD8CF; --ash: #B9B3A9; --champagne: #CDBF9F; --line: rgba(236,231,221,.15); --line-strong: rgba(236,231,221,.32); }
+/* al cambiar de color, la sección recupera su aire arriba */
+main > :not(.light) + .section.light, main > .light + .section:not(.light) { padding-top: clamp(110px, 16vw, 240px) !important; }
+main > :not(.light) + .section--tight.light, main > .light + .section--tight:not(.light) { padding-top: clamp(70px, 9vw, 130px) !important; }
+main > .light:last-child { padding-bottom: clamp(110px, 16vw, 240px); }
