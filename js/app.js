@@ -169,13 +169,15 @@
   }
 
   function cavitySVG() {
-    /* corte de una superficie con una cavidad: el texto vive en el hueco */
-    const d = "M0 60H70C78 200 98 318 170 372Q280 430 390 372C462 318 482 200 490 60H560";
-    return `<svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs><radialGradient id="hollow" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-      <path class="hollow" d="M70 60C78 200 98 318 170 372Q280 430 390 372C462 318 482 200 490 60Z"/>
-      <path class="wall draw" pathLength="100" d="${d}" style="stroke-dasharray:44 3 53 0"/>
-      <path class="wall wall--gold" pathLength="100" d="M170 372Q280 430 390 372" style="stroke-dasharray:100"/>
+    /* superficie que se hunde en una cavidad poco profunda */
+    return `<svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><radialGradient id="cavityGlow" cx="50%" cy="100%" r="50%"><stop offset="0" stop-color="#CDBF9F" stop-opacity=".16"/><stop offset="1" stop-color="#CDBF9F" stop-opacity="0"/></radialGradient></defs>
+      <ellipse class="glow" cx="600" cy="150" rx="260" ry="90"/>
+      <g class="lines">
+        <path class="wall" d="M0 30H300"/>
+        <path class="wall" d="M340 30H400C480 30 500 180 600 180C700 180 720 30 800 30H1200"/>
+        <path class="wall wall--gold" d="M545 176C575 181 625 181 655 176"/>
+      </g>
     </svg>`;
   }
 
@@ -216,13 +218,11 @@
       <div class="hero__scroll" data-seq="6" aria-hidden="true"><span></span></div>
     </section>
 
-    <section class="section manifesto spot" aria-label="Filosofía">
-      <div class="cavity" data-reveal data-draw>
-        ${cavitySVG()}
-        <div class="cavity__text">
-          <span class="label">Filosofía</span>
-          <p class="manifesto__text">Ciencia, tecnología<br>y criterio clínico,<br><em>en equilibrio.</em></p>
-        </div>
+    <section class="section spot" aria-label="Filosofía">
+      <div class="wrap manifesto">
+        <span class="label" data-reveal>Filosofía</span>
+        <p class="manifesto__text" data-reveal>Ciencia, tecnología<br>y criterio clínico,<br><em>en equilibrio.</em></p>
+        <div class="cavity" data-reveal>${cavitySVG()}</div>
       </div>
     </section>
 
@@ -764,7 +764,6 @@
     const CONF = [
       [".hero__media", { s: .32 }],
       [".hero__content", { s: -.1 }],
-      [".cavity > svg", { k: .08, m: 50 }],
       [".portrait-soft img", { k: -.09, m: 50 }],
       [".collection .well svg", { k: .06, m: 22 }],
       [".services .well svg", { k: .06, m: 22 }],
