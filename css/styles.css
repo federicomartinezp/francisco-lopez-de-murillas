@@ -136,6 +136,8 @@ em { font-style: normal; color: var(--champagne); }
 .nav__toggle[aria-expanded="true"] span:last-child { top: 22px; left: 11px; transform: rotate(-45deg); }
 .menu { position: fixed; inset: var(--nav-h) 0 0 0; background: var(--void); padding: 40px var(--pad); display: flex; flex-direction: column; gap: 6px; z-index: 49; }
 .menu[hidden] { display: none; }
+.menu:not([hidden]) { animation: menu-in .8s var(--ease); }
+@keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
 .menu a:not(.btn) { font-size: 1.8rem; font-weight: 300; letter-spacing: -.01em; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .menu .btn { margin-top: auto; }
 

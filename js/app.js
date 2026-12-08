@@ -848,12 +848,13 @@
   $$("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
 
   const toggle = $(".nav__toggle"), menu = $("#menu");
-  function closeMenu() { toggle.setAttribute("aria-expanded", "false"); menu.hidden = true; document.body.style.overflow = ""; }
+  function closeMenu() { toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Abrir menú"); menu.hidden = true; document.body.style.overflow = ""; }
   toggle.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open)); menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open)); toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); menu.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
     $("#nav").classList.add("is-scrolled");
+    $("#nav").classList.remove("is-hidden");
   });
   menu.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { closeMenu(); toggle.focus(); } });
